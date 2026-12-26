@@ -1,0 +1,15 @@
+CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY,name TEXT NOT NULL,email TEXT UNIQUE NOT NULL,password TEXT NOT NULL,role TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY,uid INTEGER REFERENCES users(id),expires BIGINT,purpose TEXT);
+CREATE TABLE IF NOT EXISTS sla(priority TEXT PRIMARY KEY,reply INTEGER,resolve INTEGER);
+CREATE TABLE IF NOT EXISTS tickets(id INTEGER PRIMARY KEY,customer INTEGER REFERENCES users(id),agent INTEGER REFERENCES users(id),subject TEXT,description TEXT,category TEXT,priority TEXT REFERENCES sla(priority),status TEXT,created BIGINT,updated BIGINT,first_reply BIGINT,resolved BIGINT,reply_due BIGINT,due BIGINT,escalated INTEGER DEFAULT 0);
+CREATE INDEX IF NOT EXISTS owner_idx ON tickets(customer,updated);
+CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY,ticket INTEGER REFERENCES tickets(id),author INTEGER REFERENCES users(id),body TEXT,internal INTEGER,kind TEXT,created BIGINT);
+CREATE TABLE IF NOT EXISTS files(id INTEGER PRIMARY KEY,ticket INTEGER REFERENCES tickets(id),author INTEGER REFERENCES users(id),name TEXT,mime TEXT,content BLOB);
+CREATE TABLE IF NOT EXISTS articles(id INTEGER PRIMARY KEY,title TEXT,body TEXT,visibility TEXT,version INTEGER,archived INTEGER DEFAULT 0,updated BIGINT);
+CREATE TABLE IF NOT EXISTS versions(id INTEGER PRIMARY KEY,article INTEGER REFERENCES articles(id),title TEXT,body TEXT,visibility TEXT,version INTEGER,updated BIGINT);
+CREATE TABLE IF NOT EXISTS chunks(id INTEGER PRIMARY KEY,article INTEGER REFERENCES articles(id),passage TEXT,encoder TEXT,embedding TEXT);
+CREATE TABLE IF NOT EXISTS predictions(id INTEGER PRIMARY KEY,ticket INTEGER REFERENCES tickets(id),category TEXT,confidence INTEGER,priority TEXT,reason TEXT,model TEXT,created BIGINT);
+CREATE TABLE IF NOT EXISTS ai(id INTEGER PRIMARY KEY,ticket INTEGER REFERENCES tickets(id),actor INTEGER REFERENCES users(id),model TEXT,elapsed INTEGER,reply TEXT,sources TEXT,feedback TEXT,validated TEXT,created BIGINT);
+CREATE TABLE IF NOT EXISTS ratings(ticket INTEGER PRIMARY KEY REFERENCES tickets(id),rating INTEGER CHECK(rating BETWEEN 1 AND 5),comment TEXT,created BIGINT);
+CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY,actor INTEGER REFERENCES users(id),action TEXT,entity TEXT,target INTEGER,created BIGINT);
+CREATE TABLE IF NOT EXISTS notices(id INTEGER PRIMARY KEY,uid INTEGER REFERENCES users(id),ticket INTEGER REFERENCES tickets(id),body TEXT,created BIGINT,seen INTEGER DEFAULT 0);

@@ -1,0 +1,215 @@
+{
+  "machine": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+  "encoder": "MiniLM-L12-int8",
+  "train": 70,
+  "validation": 5,
+  "test": 30,
+  "classes": [
+    "Technique",
+    "Facturation",
+    "Livraison",
+    "Compte",
+    "Autre"
+  ],
+  "TF-IDF": {
+    "validation_correct": 5,
+    "macro_f1": 0.9664,
+    "matrix": [
+      [
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        5,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        6
+      ]
+    ],
+    "errors": [
+      {
+        "text": "Est-ce possible de régler en espèces",
+        "expected": "Facturation",
+        "predicted": "Technique"
+      }
+    ]
+  },
+  "MiniLM-L12-int8": {
+    "validation_correct": 5,
+    "macro_f1": 0.9329,
+    "matrix": [
+      [
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        5,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        5
+      ]
+    ],
+    "errors": [
+      {
+        "text": "Je ne reçois pas le code de connexion",
+        "expected": "Compte",
+        "predicted": "Technique"
+      },
+      {
+        "text": "Quels sont les horaires le dimanche",
+        "expected": "Autre",
+        "predicted": "Livraison"
+      }
+    ]
+  },
+  "retrieval_correct": 12,
+  "p90_ms": 16.36,
+  "cases": [
+    {
+      "question": "Comment récupérer ma facture ?",
+      "expected": 1,
+      "result": 1,
+      "correct": true,
+      "ms": 15.04,
+      "answer": "Dans votre espace boutique, ouvrez « Facturation », puis « Mes factures ». Sélectionnez le mois souhaité et cliquez sur « Télécharger le PDF ». Si la facture manque, précisez le mois au support."
+    },
+    {
+      "question": "Où se trouve le colis de ma commande ?",
+      "expected": 2,
+      "result": 2,
+      "correct": true,
+      "ms": 18.58,
+      "answer": "Dans « Mes commandes », sélectionnez la commande puis « Suivre le colis ». Le suivi peut prendre 24 heures pour apparaître après l’expédition. Au-delà, communiquez la référence de commande au support."
+    },
+    {
+      "question": "Mon mot de passe est perdu",
+      "expected": 0,
+      "result": 0,
+      "correct": true,
+      "ms": 13.31,
+      "answer": "Sur l’écran de connexion, choisissez « Mot de passe oublié ». Indiquez votre adresse e-mail puis ouvrez le lien reçu. Le lien reste valide 20 minutes. Vérifiez les courriers indésirables avant de renouveler la demande."
+    },
+    {
+      "question": "Quels sont vos horaires ?",
+      "expected": 6,
+      "result": 6,
+      "correct": true,
+      "ms": 14.86,
+      "answer": "Notre équipe répond du lundi au vendredi de 9 h à 18 h, heure de Casablanca. Le portail accepte les demandes 24 h sur 24."
+    },
+    {
+      "question": "Ma carte est refusée au paiement",
+      "expected": 3,
+      "result": 3,
+      "correct": true,
+      "ms": 15.53,
+      "answer": "Vérifiez la date de validité de la carte et le plafond de paiement auprès de votre banque. Si le refus persiste, indiquez au support l’heure de la tentative, sans transmettre de données bancaires."
+    },
+    {
+      "question": "J’ai une erreur 500",
+      "expected": 4,
+      "result": 4,
+      "correct": true,
+      "ms": 14.68,
+      "answer": "Rechargez la page puis réessayez dans une fenêtre de navigation privée. Si le problème persiste, indiquez la page concernée, le navigateur et l’heure de l’erreur. Masquez toute information personnelle sur les captures."
+    },
+    {
+      "question": "Je dois changer mon adresse mail",
+      "expected": 5,
+      "result": 5,
+      "correct": true,
+      "ms": 16.45,
+      "answer": "Ouvrez « Mon compte », puis « Profil » dans la boutique. Saisissez la nouvelle adresse et confirmez le changement depuis le message de vérification."
+    },
+    {
+      "question": "Le code de vérification manque",
+      "expected": 8,
+      "result": 8,
+      "correct": true,
+      "ms": 13.94,
+      "answer": "Vérifiez le dossier des courriers indésirables et l’adresse affichée. Attendez deux minutes avant de demander un nouveau code. Ne partagez jamais ce code."
+    },
+    {
+      "question": "Comment exporter en csv ?",
+      "expected": 9,
+      "result": 9,
+      "correct": true,
+      "ms": 15.08,
+      "answer": "Dans la boutique, ouvrez le tableau souhaité et choisissez « Exporter », puis « CSV ». Si le téléchargement échoue, vérifiez que votre navigateur autorise les téléchargements."
+    },
+    {
+      "question": "Quelle est la capitale du Pérou ?",
+      "expected": null,
+      "result": null,
+      "correct": true,
+      "ms": 14.8,
+      "answer": ""
+    },
+    {
+      "question": "Pouvez-vous rembourser mon achat ?",
+      "expected": null,
+      "result": null,
+      "correct": true,
+      "ms": 0.02,
+      "answer": ""
+    },
+    {
+      "question": "Je veux adopter un chat",
+      "expected": null,
+      "result": null,
+      "correct": true,
+      "ms": 14.31,
+      "answer": ""
+    }
+  ]
+}
